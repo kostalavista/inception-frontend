@@ -1,0 +1,129 @@
+{
+  "name": "inception",
+  "version": "2.64.0",
+  "private": true,
+  "type": "commonjs",
+  "homepage": "/app",
+  "buildFolderName": "build",
+  "scripts": {
+    "build:dev": "tsc --noEmit && vite build --mode dev",
+    "build:prod": "tsc --noEmit && vite build --mode prod",
+    "build:stage": "tsc --noEmit && vite build --mode stage",
+    "start": "yarn start:dev",
+    "start:dev": "vite --mode dev",
+    "start:prod": "vite --mode prod",
+    "start:stage": "vite --mode stage",
+    "test": "run test",
+    "types": "tsc --noEmit -p tsconfig.json",
+    "lint": "run lint",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\" && eslint --fix --ext .tsx,.ts src/",
+    "lint-staged": "lint-staged",
+    "check-circular-dependency": "madge --circular src",
+    "postinstall": "husky install",
+    "postbuild": "node scripts/copy-html.js"
+  },
+  "dependencies": {
+    "@ankr.com/advanced-api": "^2.1.0",
+    "@ankr.com/common": "^0.7.1",
+    "@ankr.com/provider": "4.34.0",
+    "@ankr.com/utils": "^1.3.1",
+    "@cookie3/analytics": "^0.6.0",
+    "@emotion/cache": "^11.11.0",
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0",
+    "@mui/material": "^5.13.0",
+    "@mui/utils": "^5.12.3",
+    "@reduxjs/toolkit": "^1.9.5",
+    "airtable": "^0.12.2",
+    "async-retry": "^1.3.3",
+    "bignumber.js": "^9.0.1",
+    "date-fns": "^2.30.0",
+    "embla-carousel-autoplay": "^8.3.1",
+    "embla-carousel-react": "^8.3.1",
+    "ethereumjs-util": "^7.1.5",
+    "input-otp": "^1.4.1",
+    "js-cookie": "^3.0.5",
+    "notistack": "^3.0.1",
+    "p-limit": "^5.0.0",
+    "react": "^18.2.0",
+    "react-copy-to-clipboard": "^5.1.0",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.44.3",
+    "react-intl-universal": "^2.6.15",
+    "react-redux": "^8.0.5",
+    "react-router-dom": "^6.11.1",
+    "react-toastify": "^9.1.2",
+    "react-uid": "^2.3.2",
+    "recharts": "^2.6.0",
+    "redux-persist": "^6.0.0",
+    "tss-react": "^4.8.3",
+    "use-debounce": "10.0.1",
+    "web-vitals": "^3.3.1",
+    "web3": "1.10.2",
+    "web3-core": "1.10.2",
+    "web3-eth": "1.10.2",
+    "web3-eth-contract": "1.10.2",
+    "web3-utils": "1.10.2"
+  },
+  "devDependencies": {
+    "@ankr.com/ci": "^1.1.4",
+    "@ankr.com/eslint-config": "^0.0.2",
+    "@ankr.com/tsconfig": "^0.0.0",
+    "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
+    "@types/async-retry": "^1.4.8",
+    "@types/jest": "^29.5.1",
+    "@types/js-cookie": "^3.0.6",
+    "@types/react": "^18.2.6",
+    "@types/react-copy-to-clipboard": "^5.0.4",
+    "@types/react-dom": "^18.2.4",
+    "@types/uuid": "^9.0.1",
+    "@typescript-eslint/eslint-plugin": "~5.16.0",
+    "@typescript-eslint/parser": "~5.16.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "env-cmd": "^10.1.0",
+    "eslint-config-airbnb": "~19.0.4",
+    "eslint-config-airbnb-typescript": "~16.1.4",
+    "eslint-config-prettier": "~8.5.0",
+    "eslint-plugin-prettier": "^4.0.0",
+    "eslint-plugin-simple-import-sort": "^7.0.0",
+    "eslint-plugin-typescript": "~0.14.0",
+    "eslint-plugin-unused-imports": "^2.0.0",
+    "husky": "^8.0.1",
+    "lint-staged": "^13.0.3",
+    "node-stdlib-browser": "^1.2.0",
+    "prettier": "^2.8.8",
+    "typescript": "^5.0.4",
+    "vite": "^4.3.5",
+    "vite-plugin-dts": "^2.3.0",
+    "vite-plugin-ejs": "^1.6.4",
+    "vite-plugin-eslint": "^1.8.1",
+    "vite-plugin-node-stdlib-browser": "^0.2.1",
+    "vite-plugin-svgr": "^3.2.0",
+    "vite-tsconfig-paths": "^4.2.0"
+  },
+  "engines": {
+    "npm": ">=7.0.0",
+    "node": ">=18.0.0"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "packageManager": "yarn@1.22.17",
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.json": [
+      "prettier --write"
+    ]
+  }
+}

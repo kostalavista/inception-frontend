@@ -1,0 +1,755 @@
+[
+  { "type": "constructor", "inputs": [], "stateMutability": "payable" },
+  { "type": "error", "inputs": [], "name": "BridgeAlreadyAdded" },
+  { "type": "error", "inputs": [], "name": "BridgeNotExist" },
+  { "type": "error", "inputs": [], "name": "BurnFailed" },
+  { "type": "error", "inputs": [], "name": "DestinationAlreadyExists" },
+  { "type": "error", "inputs": [], "name": "EnforcedPause" },
+  { "type": "error", "inputs": [], "name": "ExpectedPause" },
+  { "type": "error", "inputs": [], "name": "InvalidAssetType" },
+  { "type": "error", "inputs": [], "name": "InvalidChain" },
+  { "type": "error", "inputs": [], "name": "InvalidContractAddress" },
+  { "type": "error", "inputs": [], "name": "InvalidFromTokenAddress" },
+  { "type": "error", "inputs": [], "name": "InvalidInitialization" },
+  {
+    "type": "error",
+    "inputs": [
+      { "name": "limit", "internalType": "uint256", "type": "uint256" },
+      { "name": "current", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "LongCapExceeded"
+  },
+  { "type": "error", "inputs": [], "name": "MintFailed" },
+  { "type": "error", "inputs": [], "name": "MultipleDeposits" },
+  { "type": "error", "inputs": [], "name": "NotInitializing" },
+  { "type": "error", "inputs": [], "name": "NullAddress" },
+  {
+    "type": "error",
+    "inputs": [
+      { "name": "owner", "internalType": "address", "type": "address" }
+    ],
+    "name": "OwnableInvalidOwner"
+  },
+  {
+    "type": "error",
+    "inputs": [
+      { "name": "account", "internalType": "address", "type": "address" }
+    ],
+    "name": "OwnableUnauthorizedAccount"
+  },
+  {
+    "type": "error",
+    "inputs": [
+      { "name": "required", "internalType": "uint256", "type": "uint256" },
+      { "name": "provided", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "ReceiptWrongChain"
+  },
+  { "type": "error", "inputs": [], "name": "ReentrancyGuardReentrantCall" },
+  {
+    "type": "error",
+    "inputs": [
+      { "name": "limit", "internalType": "uint256", "type": "uint256" },
+      { "name": "current", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "ShortCapExceeded"
+  },
+  { "type": "error", "inputs": [], "name": "UnknownBridge" },
+  { "type": "error", "inputs": [], "name": "UnknownDestination" },
+  { "type": "error", "inputs": [], "name": "UnknownDestinationChain" },
+  { "type": "error", "inputs": [], "name": "WithdrawalProofUsed" },
+  { "type": "error", "inputs": [], "name": "WrongDestinationBridge" },
+  { "type": "error", "inputs": [], "name": "WrongSignature" },
+  { "type": "error", "inputs": [], "name": "XERC20LockboxAlreadyAdded" },
+  { "type": "error", "inputs": [], "name": "XERC20ZeroAddress" },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "bridge",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "BridgeAdded"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "bridge",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "BridgeRemoved"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "destinationBridge",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "sender",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "receiver",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "fromToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "toToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "nonce",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "metadata",
+        "internalType": "struct IInceptionBridgeStorage.Metadata",
+        "type": "tuple",
+        "components": [
+          { "name": "name", "internalType": "bytes32", "type": "bytes32" },
+          { "name": "symbol", "internalType": "bytes32", "type": "bytes32" },
+          {
+            "name": "originChain",
+            "internalType": "uint256",
+            "type": "uint256"
+          },
+          {
+            "name": "originAddress",
+            "internalType": "address",
+            "type": "address"
+          }
+        ],
+        "indexed": false
+      }
+    ],
+    "name": "Deposited"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "fromToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "toToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "toChain",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "DestinationAdded"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "fromToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "toToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "toChain",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "DestinationRemoved"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "version",
+        "internalType": "uint64",
+        "type": "uint64",
+        "indexed": false
+      }
+    ],
+    "name": "Initialized"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "token",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "prevValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "newValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "LongCapChanged"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "prevValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "newValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "LongCapDurationChanged"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "prevValue",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "newValue",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "NotaryChanged"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "newOwner",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "OwnershipTransferred"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      }
+    ],
+    "name": "Paused"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "token",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "prevValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "newValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ShortCapChanged"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "prevValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "newValue",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ShortCapDurationChanged"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      }
+    ],
+    "name": "Unpaused"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "receiptHash",
+        "internalType": "bytes32",
+        "type": "bytes32",
+        "indexed": false
+      },
+      {
+        "name": "sender",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "receiver",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "fromToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "toToken",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Withdrawn"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "token",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "lockbox",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "XERC20LockboxAdded"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "bridge", "internalType": "address", "type": "address" },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "name": "addBridge",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "fromToken", "internalType": "address", "type": "address" },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256"
+      },
+      { "name": "toToken", "internalType": "address", "type": "address" }
+    ],
+    "name": "addDestination",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "fromToken", "internalType": "address", "type": "address" },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256"
+      },
+      { "name": "receiver", "internalType": "address", "type": "address" },
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "deposit",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "duration", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "getCurrentStamp",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "fromToken", "internalType": "address", "type": "address" },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "name": "getDestination",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "initialOwner", "internalType": "address", "type": "address" },
+      { "name": "notary", "internalType": "address", "type": "address" }
+    ],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "longCapDuration",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "longCaps",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "", "internalType": "address", "type": "address" },
+      { "name": "", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "longCapsDeposit",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "", "internalType": "address", "type": "address" },
+      { "name": "", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "longCapsWithdraw",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "notary",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "owner",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "pause",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "paused",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "name": "removeBridge",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "fromToken", "internalType": "address", "type": "address" },
+      {
+        "name": "destinationChain",
+        "internalType": "uint256",
+        "type": "uint256"
+      },
+      { "name": "toToken", "internalType": "address", "type": "address" }
+    ],
+    "name": "removeDestination",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "renounceOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "token", "internalType": "address", "type": "address" },
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setLongCap",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "duration", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setLongCapDuration",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "notaryAddress", "internalType": "address", "type": "address" }
+    ],
+    "name": "setNotary",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "tokenAddress", "internalType": "address", "type": "address" },
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setShortCap",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "duration", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setShortCapDuration",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "token", "internalType": "address", "type": "address" },
+      { "name": "xerc20Lockbox", "internalType": "address", "type": "address" }
+    ],
+    "name": "setXERC20Lockbox",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "shortCapDuration",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "shortCaps",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "", "internalType": "address", "type": "address" },
+      { "name": "", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "shortCapsDeposit",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "", "internalType": "address", "type": "address" },
+      { "name": "", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "shortCapsWithdraw",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "newOwner", "internalType": "address", "type": "address" }
+    ],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "unpause",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "", "internalType": "bytes", "type": "bytes" },
+      { "name": "rawReceipt", "internalType": "bytes", "type": "bytes" },
+      { "name": "proofSignature", "internalType": "bytes", "type": "bytes" }
+    ],
+    "name": "withdraw",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "xerc20TokenRegistry",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  }
+]

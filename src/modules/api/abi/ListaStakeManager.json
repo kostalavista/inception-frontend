@@ -1,0 +1,1254 @@
+[
+  { "type": "constructor", "inputs": [], "stateMutability": "nonpayable" },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ClaimAllWithdrawals"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_uuid",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ClaimUndelegated"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_validator",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "_uuid",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ClaimUndelegatedFrom"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "_idx",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ClaimWithdrawal"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Delegate"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_validator",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_delegateVotePower",
+        "internalType": "bool",
+        "type": "bool",
+        "indexed": false
+      }
+    ],
+    "name": "DelegateTo"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_src",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Deposit"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "DisableValidator"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "version",
+        "internalType": "uint8",
+        "type": "uint8",
+        "indexed": false
+      }
+    ],
+    "name": "Initialized"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      }
+    ],
+    "name": "Paused"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "ProposeManager"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_src",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "_dest",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "ReDelegate"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_rewardsId",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Redelegate"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "RemoveValidator"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "_amountInSlisBnb",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "RequestWithdraw"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "RewardsCompounded"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "role",
+        "internalType": "bytes32",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "previousAdminRole",
+        "internalType": "bytes32",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "newAdminRole",
+        "internalType": "bytes32",
+        "type": "bytes32",
+        "indexed": true
+      }
+    ],
+    "name": "RoleAdminChanged"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "role",
+        "internalType": "bytes32",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "sender",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "RoleGranted"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "role",
+        "internalType": "bytes32",
+        "type": "bytes32",
+        "indexed": true
+      },
+      {
+        "name": "account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "sender",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "RoleRevoked"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "SetBSCValidator"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "SetManager"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_minBnb",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "SetMinBnb"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "SetRedirectAddress"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "SetReserveAmount"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "SetRevenuePool"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_synFee",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "SetSynFee"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_validator",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "_credit",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      },
+      {
+        "name": "toRemove",
+        "internalType": "bool",
+        "type": "bool",
+        "indexed": false
+      }
+    ],
+    "name": "SyncCreditContract"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_nextUndelegatedRequestIndex",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_bnbAmount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_shares",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Undelegate"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_operator",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "_bnbAmount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "_shares",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "UndelegateFrom"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_amount",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "UndelegateReserve"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "account",
+        "internalType": "address",
+        "type": "address",
+        "indexed": false
+      }
+    ],
+    "name": "Unpaused"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "_address",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "WhitelistValidator"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "BOT",
+    "outputs": [{ "name": "", "internalType": "bytes32", "type": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [{ "name": "", "internalType": "bytes32", "type": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "GUARDIAN",
+    "outputs": [{ "name": "", "internalType": "bytes32", "type": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "TEN_DECIMALS",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "acceptNewManager",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "amountToDelegate",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_bnbAmount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "binarySearchCoveredMaxIndex",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_validator", "internalType": "address", "type": "address" }
+    ],
+    "name": "claimUndelegated",
+    "outputs": [
+      { "name": "_uuid", "internalType": "uint256", "type": "uint256" },
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_idx", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "claimWithdraw",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_user", "internalType": "address", "type": "address" },
+      { "name": "_idx", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "claimWithdrawFor",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "compoundRewards",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_operator", "internalType": "address", "type": "address" },
+      { "name": "_bnbAmount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "convertBnbToShares",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "convertBnbToSnBnb",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_operator", "internalType": "address", "type": "address" },
+      { "name": "_shares", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "convertSharesToBnb",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      {
+        "name": "_amountInSlisBnb",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "name": "convertSnBnbToBnb",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "name": "creditContracts",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "creditStates",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_validator", "internalType": "address", "type": "address" },
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "delegateTo",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "delegateVotePower",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "deposit",
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "depositReserve",
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "disableValidator",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "getAmountToUndelegate",
+    "outputs": [
+      {
+        "name": "_amountToUndelegate",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_uuid", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "getBotUndelegateRequest",
+    "outputs": [
+      {
+        "name": "",
+        "internalType": "struct IStakeManager.BotUndelegateRequest",
+        "type": "tuple",
+        "components": [
+          { "name": "startTime", "internalType": "uint256", "type": "uint256" },
+          { "name": "endTime", "internalType": "uint256", "type": "uint256" },
+          { "name": "amount", "internalType": "uint256", "type": "uint256" },
+          {
+            "name": "amountInSnBnb",
+            "internalType": "uint256",
+            "type": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_validator", "internalType": "address", "type": "address" }
+    ],
+    "name": "getClaimableAmount",
+    "outputs": [
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "getContracts",
+    "outputs": [
+      { "name": "_manager", "internalType": "address", "type": "address" },
+      { "name": "_slisBnb", "internalType": "address", "type": "address" },
+      { "name": "_bscValidator", "internalType": "address", "type": "address" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_validator", "internalType": "address", "type": "address" }
+    ],
+    "name": "getDelegated",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "getRedelegateFee",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "role", "internalType": "bytes32", "type": "bytes32" }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [{ "name": "", "internalType": "bytes32", "type": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "getSlisBnbWithdrawLimit",
+    "outputs": [
+      {
+        "name": "_slisBnbWithdrawLimit",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "getTotalBnbInValidators",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "getTotalPooledBnb",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_user", "internalType": "address", "type": "address" },
+      { "name": "_idx", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "getUserRequestStatus",
+    "outputs": [
+      { "name": "_isClaimable", "internalType": "bool", "type": "bool" },
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "getUserWithdrawalRequests",
+    "outputs": [
+      {
+        "name": "",
+        "internalType": "struct IStakeManager.WithdrawalRequest[]",
+        "type": "tuple[]",
+        "components": [
+          { "name": "uuid", "internalType": "uint256", "type": "uint256" },
+          {
+            "name": "amountInSnBnb",
+            "internalType": "uint256",
+            "type": "uint256"
+          },
+          { "name": "startTime", "internalType": "uint256", "type": "uint256" }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "role", "internalType": "bytes32", "type": "bytes32" },
+      { "name": "account", "internalType": "address", "type": "address" }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "role", "internalType": "bytes32", "type": "bytes32" },
+      { "name": "account", "internalType": "address", "type": "address" }
+    ],
+    "name": "hasRole",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_slisBnb", "internalType": "address", "type": "address" },
+      { "name": "_admin", "internalType": "address", "type": "address" },
+      { "name": "_manager", "internalType": "address", "type": "address" },
+      { "name": "_bot", "internalType": "address", "type": "address" },
+      { "name": "_synFee", "internalType": "uint256", "type": "uint256" },
+      { "name": "_revenuePool", "internalType": "address", "type": "address" },
+      { "name": "_validator", "internalType": "address", "type": "address" }
+    ],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "minBnb",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "nextConfirmedRequestUUID",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "pause",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "paused",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "placeholder",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "proposeNewManager",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "srcValidator", "internalType": "address", "type": "address" },
+      { "name": "dstValidator", "internalType": "address", "type": "address" },
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "redelegate",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "redirectAddress",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "removeValidator",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "role", "internalType": "bytes32", "type": "bytes32" },
+      { "name": "account", "internalType": "address", "type": "address" }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "name": "requestIndexMap",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "requestUUID",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      {
+        "name": "_amountInSlisBnb",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "name": "requestWithdraw",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "reserveAmount",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "revenuePool",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "revokeBotRole",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "role", "internalType": "bytes32", "type": "bytes32" },
+      { "name": "account", "internalType": "address", "type": "address" }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "setBSCValidator",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "setBotRole",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setMinBnb",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "setRedirectAddress",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setReserveAmount",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "setRevenuePool",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_synFee", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "setSynFee",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "interfaceId", "internalType": "bytes4", "type": "bytes4" }
+    ],
+    "name": "supportsInterface",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "synFee",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "togglePause",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "toggleVote",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "totalDelegated",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "totalReserveAmount",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "unbondingBnb",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "undelegate",
+    "outputs": [
+      { "name": "_uuid", "internalType": "uint256", "type": "uint256" },
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_operator", "internalType": "address", "type": "address" },
+      { "name": "_amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "undelegateFrom",
+    "outputs": [
+      {
+        "name": "_actualBnbAmount",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "undelegatedQuota",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "validators",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_address", "internalType": "address", "type": "address" }
+    ],
+    "name": "whitelistValidator",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "withdrawReserve",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  { "type": "receive", "stateMutability": "payable" }
+]

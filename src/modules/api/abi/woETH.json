@@ -1,0 +1,466 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "underlying_",
+        "internalType": "contract ERC20",
+        "type": "address"
+      },
+      { "name": "name_", "internalType": "string", "type": "string" },
+      { "name": "symbol_", "internalType": "string", "type": "string" }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "owner",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "spender",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "value",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Approval"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "caller",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "owner",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "assets",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "shares",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Deposit"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "previousGovernor",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "newGovernor",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "GovernorshipTransferred"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "previousGovernor",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "newGovernor",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "name": "PendingGovernorshipTransfer"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "from",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "to",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "value",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Transfer"
+  },
+  {
+    "type": "event",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "caller",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "receiver",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "owner",
+        "internalType": "address",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "assets",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      },
+      {
+        "name": "shares",
+        "internalType": "uint256",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "name": "Withdraw"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "owner", "internalType": "address", "type": "address" },
+      { "name": "spender", "internalType": "address", "type": "address" }
+    ],
+    "name": "allowance",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "spender", "internalType": "address", "type": "address" },
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "approve",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "asset",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "account", "internalType": "address", "type": "address" }
+    ],
+    "name": "balanceOf",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "claimGovernance",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "shares", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "convertToAssets",
+    "outputs": [
+      { "name": "assets", "internalType": "uint256", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "assets", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "convertToShares",
+    "outputs": [
+      { "name": "shares", "internalType": "uint256", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "decimals",
+    "outputs": [{ "name": "", "internalType": "uint8", "type": "uint8" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "spender", "internalType": "address", "type": "address" },
+      {
+        "name": "subtractedValue",
+        "internalType": "uint256",
+        "type": "uint256"
+      }
+    ],
+    "name": "decreaseAllowance",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "assets", "internalType": "uint256", "type": "uint256" },
+      { "name": "receiver", "internalType": "address", "type": "address" }
+    ],
+    "name": "deposit",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "governor",
+    "outputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "spender", "internalType": "address", "type": "address" },
+      { "name": "addedValue", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "increaseAllowance",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "isGovernor",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "maxDeposit",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [{ "name": "", "internalType": "address", "type": "address" }],
+    "name": "maxMint",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "owner", "internalType": "address", "type": "address" }
+    ],
+    "name": "maxRedeem",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "owner", "internalType": "address", "type": "address" }
+    ],
+    "name": "maxWithdraw",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "shares", "internalType": "uint256", "type": "uint256" },
+      { "name": "receiver", "internalType": "address", "type": "address" }
+    ],
+    "name": "mint",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "name",
+    "outputs": [{ "name": "", "internalType": "string", "type": "string" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "assets", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "previewDeposit",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "shares", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "previewMint",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "shares", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "previewRedeem",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "assets", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "previewWithdraw",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "shares", "internalType": "uint256", "type": "uint256" },
+      { "name": "receiver", "internalType": "address", "type": "address" },
+      { "name": "owner", "internalType": "address", "type": "address" }
+    ],
+    "name": "redeem",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "symbol",
+    "outputs": [{ "name": "", "internalType": "string", "type": "string" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "totalAssets",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [],
+    "name": "totalSupply",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "recipient", "internalType": "address", "type": "address" },
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "transfer",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "sender", "internalType": "address", "type": "address" },
+      { "name": "recipient", "internalType": "address", "type": "address" },
+      { "name": "amount", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "transferFrom",
+    "outputs": [{ "name": "", "internalType": "bool", "type": "bool" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "_newGovernor", "internalType": "address", "type": "address" }
+    ],
+    "name": "transferGovernance",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "asset_", "internalType": "address", "type": "address" },
+      { "name": "amount_", "internalType": "uint256", "type": "uint256" }
+    ],
+    "name": "transferToken",
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "inputs": [
+      { "name": "assets", "internalType": "uint256", "type": "uint256" },
+      { "name": "receiver", "internalType": "address", "type": "address" },
+      { "name": "owner", "internalType": "address", "type": "address" }
+    ],
+    "name": "withdraw",
+    "outputs": [{ "name": "", "internalType": "uint256", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  }
+]

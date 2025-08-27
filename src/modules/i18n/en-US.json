@@ -1,0 +1,152 @@
+{
+  "project-name": "Inception",
+  "navigation": {
+    "portfolio": "Portfolio",
+    "restaking": "Restaking",
+    "unstaking": "Unstaking",
+    "defi": "DeFi",
+    "referral": "Referral",
+    "docs": "Docs",
+    "test-tokens": "Get Testnet Tokens",
+    "bridge": "Bridge",
+    "investor-auth": "Redeem invite code"
+  },
+  "page-title": {
+    "claim-status": "Claim transaction status"
+  },
+  "unit": {
+    "usd-value": "$ {value}",
+    "eth": "ETH",
+    "st-eth": "stETH",
+    "r-eth": "rETH",
+    "ankr-eth": "ankrETH",
+    "inst-eth": "instETH",
+    "inr-eth": "inrETH",
+    "inankr-eth": "inankrETH",
+    "percentage-value": "{value}%",
+    "token-value": "{value} {token}",
+    "~token-value": "≈{value} {token}",
+    "days": "{value} days",
+    "day": "{value} day"
+  },
+  "format": {
+    "date": "{value, date, medium}",
+    "long-date": "{value, date, long}",
+    "time-short": "{value, time, short}",
+    "number-compact": "{value, number, ::compact-short}"
+  },
+  "chains": {
+    "1": "Ethereum Mainnet",
+    "17000": "Ethereum Holesky",
+    "42161": "Arbitrum One",
+    "421614": "Arbitrum Sepolia",
+    "34443": "Mode",
+    "59144": "Linea",
+    "196": "X Layer",
+    "195": "X Layer Testnet",
+    "81457": "Blast",
+    "168587773": "Blast Testnet",
+    "56": "BNB Smart Chain",
+    "97": "BNB Testnet",
+    "10": "OP Mainnet",
+    "8453": "Base",
+    "252": "Fraxtal",
+    "11155111": "Ethereum Sepolia",
+    "11155420": "OP Sepolia",
+    "48900": "Zircuit"
+  },
+  "validation": {
+    "not-connected": "Connect wallet to load your balance",
+    "required": "This field is required",
+    "low-balance": "Your balance is not sufficient",
+    "min": "Should be at least {value}",
+    "max": "Should be less than {value}",
+    "number-only": "Should be a number",
+    "soon": "soon"
+  },
+  "wallets": {
+    "confirm-txn": "Please confirm the transaction in your wallet."
+  },
+  "token-protocols": {
+    "eigenlayer": "EigenLayer",
+    "symbiotic": "Symbiotic"
+  },
+  "token-types": {
+    "isolated": "Isolated",
+    "native": "Native"
+  },
+  "token-categories": {
+    "eth": "ETH",
+    "btc": "BTC",
+    "stablecoin": "Stablecoins",
+    "altcoin": "Altcoins",
+    "short": {
+      "eth": "ETH",
+      "btc": "BTC",
+      "stablecoin": "USD",
+      "altcoin": "Altcoins"
+    }
+  },
+  "request-error": {
+    "add-in-to-wallet": "Failed to add token to wallet",
+    "approve": "Failed to approve",
+    "approve-r-eth": "Failed to approve rETH",
+    "approve-st-eth": "Failed to approve stETH",
+    "restake": "Failed to restake",
+    "get-restake-fee": "Failed to get restake fee",
+    "claim": "Failed to claim",
+    "switch-network": "Failed to switch network",
+    "get-deposit": "Failed to get deposit amount",
+    "get-restaking-allowance": "Failed to get restaking allowance",
+    "get-token-balance": "Failed to get token balance",
+    "get-stats": "Failed to get tokens proportion for restaking",
+    "get-tokens-ratio": "Failed to get tokens ratio",
+    "get-eth-price": "Failed to get ETH price",
+    "get-unstake-fee": "Failed to get transaction fee for unstake",
+    "get-custom-unstake-fee": "Failed to get transaction fee for unstake with custom proportion",
+    "unstake": "Failed to unstake",
+    "get-pending-unstake": "Failed to get pending unstake values",
+    "get-is-able-to-claim": "Failed to get unclaimed unstake status",
+    "get-custom-deposit-fee": "Failed to get custom deposit fee",
+    "get-last-unstake": "Failed to get last unstake date",
+    "get-unstake-data": "Failed to get unstake transaction data",
+    "get-claim-tx-data": "Failed to get claim transaction data",
+    "get-history": "Failed to get history",
+    "get-staking-apr": "Failed to get staking APR",
+    "get-restaking-apr": "Failed to get restaking APR",
+    "get-avg-apr": "Failed to get Avg APR",
+    "get-tvl": "Failed to get TVL",
+    "get-points": "Failed to get EigenLayer Rewards",
+    "get-user-totems": "Failed to get user totems",
+    "get-totems": "Failed to get totems",
+    "get-defi-pools": "Failed to get DeFi pools",
+    "get-defi-pools-stat": "Failed to get DeFi pools stat",
+    "get-referral-count": "Failed to get referral count",
+    "get-referral-list": "Failed to get referral list",
+    "get-min-restaking-amount": "Failed to get min restaking amount",
+    "get-defi-pool-multiplier": "Failed to get DeFi pool multipliers",
+    "get-brdige-allowance": "Failed to get bridge allowance",
+    "get-notarized-data": "Failed to get notarized data",
+    "get-user-eigen-layer-points": "Failed to get user's EigenLayer Rewards",
+    "get-user-pearls": "Failed to get user's Pearls",
+    "bridge-deposit": "Failed to deposit",
+    "bridge-withdraw": "Failed to claim",
+    "get-token-points": "Failed to get Token points",
+    "get-token-symbol": "Failed to get token symbol",
+    "get-token-scale": "Failed to get token scale",
+    "get-enso-quote": "Failed to get data from Enso",
+    "get-flash-unstake-commission": "Failed to get flash unstake commission",
+    "get-flash-capacity": "Failed to get capacity pool",
+    "get-deposit-bonus": "Failed to get deposit bonus",
+    "get-external-token-price": "Failed to get token price",
+    "get-contract-method-fee": "Failed to get contract method fee",
+    "get-investor-invite-status": "Failed to get investor invite status",
+    "auth-investor": "Failed to redeem code"
+  },
+  "notification": {
+    "restore-connection": "Please confirm the connection in your wallet"
+  },
+  "error": {
+    "metamask-fill-password": "Please fill the password in the Metamask window"
+  }
+}

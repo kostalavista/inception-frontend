@@ -1,0 +1,30 @@
+name: Check build
+on:
+  push:
+    branches: [main, stage]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '>=18'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build
+        run: |
+          export NODE_OPTIONS="--max_old_space_size=4096"
+          yarn build:dev
+          yarn postbuild
+
+      - name: Fail if unstashed changes exists
+        run: |
+          ! git status -s | grep -E '^ M '
